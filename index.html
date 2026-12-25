@@ -497,6 +497,53 @@
     }
 
     /* Screen-only responsive breakpoints */
+    figure svg {
+      display: block;
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 28px;
+      margin-top: 16px;
+      border-top: 1px solid var(--hair);
+      padding-top: 18px;
+    }
+    .spec-item {
+      border-bottom: 1px solid var(--hair);
+      padding-bottom: 14px;
+    }
+    .spec-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .spec-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 4px 0 4px;
+      color: var(--ink);
+    }
+    .spec-val.teal { color: #5EEAD4; }
+    .spec-val.amber { color: #FDBA74; }
+    .spec-note {
+      font-size: 14px;
+      color: var(--mute);
+      line-height: 1.45;
+    }
+    .rules-grid > .rule-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     @media screen and (max-width: 860px) {
       .hero-copy,
       .hero-stat,
@@ -518,6 +565,10 @@
       .caveat-grid {
         grid-template-columns: 1fr;
       }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
 
       body {
         padding: 40px 20px 72px;
@@ -868,50 +919,34 @@
 
       <figure>
         <div class="fig-title">Cloudflare's $0 free tier covers unlimited static delivery and 100K daily dynamic requests</div>
-        <svg viewBox="0 0 520 390" width="100%" role="img" aria-label="Verified December 2026 Cloudflare Free Tier daily and monthly capacity limits">
-          <text x="6" y="22" fill="#F1F5F9" font-size="16" font-weight="600">Verified $0 Free-Tier Limits (Cloudflare, Dec 2026)</text>
-          <line x1="6" y1="34" x2="514" y2="34" stroke="#262C36" stroke-width="1" />
-
-          <g class="chart-group">
-            <g class="bar-item">
-              <title>Cloudflare Pages Static Bandwidth &amp; Requests: Unlimited at $0 (no card required)</title>
-              <text x="6" y="78" fill="#F1F5F9" font-size="15" font-weight="600">Pages Bandwidth</text>
-              <rect x="172" y="58" width="222" height="28" fill="#14B8A6" />
-              <text x="404" y="78" fill="#5EEAD4" font-size="15.5" font-weight="600" class="mono-tick">Unlimited</text>
-            </g>
-
-            <g class="bar-item">
-              <title>Cloudflare D1 SQLite Free: 5,000,000 row reads per day</title>
-              <text x="6" y="136" fill="#D1D5DB" font-size="15">D1 Row Reads</text>
-              <rect x="172" y="116" width="184" height="28" fill="#14B8A6" opacity="0.78" />
-              <text x="366" y="136" fill="#5EEAD4" font-size="15.5" font-weight="600" class="mono-tick">5M / day</text>
-            </g>
-
-            <g class="bar-item">
-              <title>Cloudflare Workers Free: 100,000 dynamic HTTP requests per day (10ms CPU cap)</title>
-              <text x="6" y="194" fill="#D1D5DB" font-size="15">Workers API</text>
-              <rect x="172" y="174" width="136" height="28" fill="#64748B" />
-              <text x="318" y="194" fill="#F1F5F9" font-size="15.5" font-weight="600" class="mono-tick">100K / day</text>
-            </g>
-
-            <g class="bar-item">
-              <title>Cloudflare D1 SQLite Free: 100,000 row writes per day (5 GB storage total)</title>
-              <text x="6" y="252" fill="#D1D5DB" font-size="15">D1 Row Writes</text>
-              <rect x="172" y="232" width="136" height="28" fill="#64748B" />
-              <text x="318" y="252" fill="#F1F5F9" font-size="15.5" font-weight="600" class="mono-tick">100K / day</text>
-            </g>
-
-            <g class="bar-item">
-              <title>Cloudflare R2 Object Storage Free: 10 GB/month with $0 egress fees</title>
-              <text x="6" y="310" fill="#D1D5DB" font-size="15">R2 Storage</text>
-              <rect x="172" y="290" width="104" height="28" fill="#F97316" />
-              <text x="286" y="310" fill="#FDBA74" font-size="15.5" font-weight="600" class="mono-tick">10 GB ($0 egress)</text>
-            </g>
-          </g>
-
-          <text x="6" y="366" fill="#9CA3AF" font-size="13.5">Gotcha on Workers Free: 10 ms CPU cap + 128 MB memory.</text>
-        </svg>
-        <figcaption>Note: Different units shown side by side for quick reference. Source: <a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener noreferrer">Cloudflare Workers Pricing Docs (Dec 2026)</a>.</figcaption>
+        <div class="spec-grid" role="region" aria-label="Verified December 2026 Cloudflare Free Tier capacity limits">
+          <div class="spec-item">
+            <div class="spec-label">Pages Static Delivery</div>
+            <div class="spec-val teal">Unlimited</div>
+            <div class="spec-note">Static bandwidth and requests at $0 (no credit card required).</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">D1 SQLite Reads</div>
+            <div class="spec-val teal">5M / day</div>
+            <div class="spec-note">Edge SQLite row reads for lightweight lookups and sync.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Workers API Requests</div>
+            <div class="spec-val">100K / day</div>
+            <div class="spec-note">Hard free-tier cap: 10 ms CPU time per request and 128 MB RAM.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">D1 SQLite Writes</div>
+            <div class="spec-val">100K / day</div>
+            <div class="spec-note">Includes 5 GB total free SQLite storage across databases.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">R2 Object Storage</div>
+            <div class="spec-val amber">10 GB / mo ($0 egress)</div>
+            <div class="spec-note">Zero bandwidth egress charges for user assets or backups.</div>
+          </div>
+        </div>
+        <figcaption>Verified December 2026 hard limits shown without mixed-unit bar distortion. Source: <a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener noreferrer">Cloudflare Workers Pricing Docs (Dec 2026)</a>.</figcaption>
       </figure>
     </section>
 
@@ -976,14 +1011,14 @@
     <section class="sec-s full" style="border-top: 1px solid var(--hair); padding-top: 32px;">
       <h2>Sources</h2>
       <ol class="sources-list">
-        <li><a href="https://www.revenuecat.com/state-of-subscription-apps" target="_blank" rel="noopener noreferrer">RevenueCat — State of Subscription Apps 2026</a> (115,000+ apps, $16B revenue dataset: 7x monthly launch surge, 69% pre-2020 vs 3% post-2024 revenue share, AI +41% revenue / 30% faster churn, regional RLTV &amp; IN/SEA 29.2% lifetime share).</li>
-        <li><a href="https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026" target="_blank" rel="noopener noreferrer">RevenueCat — The State of Subscription Apps in 10 Minutes (March 19, 2026)</a> (Hard paywall 8x Day-60 RPI, 72% Year-1 annual cancellation rate, 31% Google Play vs 14% App Store billing-error cancellations).</li>
-        <li><a href="https://www.forasoft.com/blog/article/app-revenue-potential" target="_blank" rel="noopener noreferrer">Fora Soft — How Much Can an App Make? 2026 Data (October 8, 2026)</a> (83% of new apps under $1K MRR after 2 years, 17.3% reach $1K, 4.6% reach $10K; $4.70 iOS / $3.40 Android CPI vs $0.34 median Day-60 RPI).</li>
-        <li><a href="https://blog.gitguardian.com/github-octoverse-2026/" target="_blank" rel="noopener noreferrer">GitGuardian — GitHub Octoverse 2026: Five Takeaways (October 29, 2026)</a> (34.3B commits vs 12.9B prior year, 40%+ AI agent-started PRs by Sept 2026, 28.65M exposed secrets).</li>
-        <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">Google Play Console Help — App Testing Requirements for New Personal Developer Accounts</a> (12 opted-in testers continuously for 14 consecutive days per app before production access).</li>
-        <li><a href="https://survey.stackoverflow.co/2025/ai" target="_blank" rel="noopener noreferrer">Stack Overflow — 2025 Developer Survey (AI Section)</a> (66% of developers cite AI solutions that are "almost right, but not quite" as a top frustration).</li>
-        <li><a href="https://www.appsflyer.com/resources/reports/top-5-data-trends-report-2025/" target="_blank" rel="noopener noreferrer">AppsFlyer — Top Data Trends Shaping 2026 Strategy</a> ($78B global app user acquisition marketing spend in 2025, +13% YoY, iOS +35%).</li>
-        <li><a href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener noreferrer">Cloudflare Developer Docs — Workers Platform Limits (December 22, 2026)</a> and <a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener noreferrer">Workers Pricing (December 21, 2026)</a> (Pages unlimited static bandwidth, Workers 100K req/day &amp; 10ms CPU cap, D1 5M reads/day &amp; 100K writes/day, R2 10 GB $0 egress).</li>
+        <li><a href="https://www.revenuecat.com/state-of-subscription-apps" target="_blank" rel="noopener noreferrer">RevenueCat: State of Subscription Apps 2026</a> (115,000+ apps, $16B revenue dataset: 7x monthly launch surge, 69% pre-2020 vs 3% post-2024 revenue share, AI +41% revenue / 30% faster churn, regional RLTV &amp; IN/SEA 29.2% lifetime share).</li>
+        <li><a href="https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026" target="_blank" rel="noopener noreferrer">RevenueCat: The State of Subscription Apps in 10 Minutes (March 19, 2026)</a> (Hard paywall 8x Day-60 RPI, 72% Year-1 annual cancellation rate, 31% Google Play vs 14% App Store billing-error cancellations).</li>
+        <li><a href="https://www.forasoft.com/blog/article/app-revenue-potential" target="_blank" rel="noopener noreferrer">Fora Soft: How Much Can an App Make? 2026 Data (October 8, 2026)</a> (83% of new apps under $1K MRR after 2 years, 17.3% reach $1K, 4.6% reach $10K; $4.70 iOS / $3.40 Android CPI vs $0.34 median Day-60 RPI).</li>
+        <li><a href="https://blog.gitguardian.com/github-octoverse-2026/" target="_blank" rel="noopener noreferrer">GitGuardian: GitHub Octoverse 2026: Five Takeaways (October 29, 2026)</a> (34.3B commits vs 12.9B prior year, 40%+ AI agent-started PRs by Sept 2026, 28.65M exposed secrets).</li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">Google Play Console Help: App Testing Requirements for New Personal Developer Accounts</a> (12 opted-in testers continuously for 14 consecutive days per app before production access).</li>
+        <li><a href="https://survey.stackoverflow.co/2025/ai" target="_blank" rel="noopener noreferrer">Stack Overflow: 2025 Developer Survey (AI Section)</a> (66% of developers cite AI solutions that are "almost right, but not quite" as a top frustration).</li>
+        <li><a href="https://www.appsflyer.com/resources/reports/top-5-data-trends-report-2025/" target="_blank" rel="noopener noreferrer">AppsFlyer: Top Data Trends Shaping 2026 Strategy</a> ($78B global app user acquisition marketing spend in 2025, +13% YoY, iOS +35%).</li>
+        <li><a href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener noreferrer">Cloudflare Developer Docs: Workers Platform Limits (December 22, 2026)</a> and <a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener noreferrer">Workers Pricing (December 21, 2026)</a> (Pages unlimited static bandwidth, Workers 100K req/day &amp; 10ms CPU cap, D1 5M reads/day &amp; 100K writes/day, R2 10 GB $0 egress).</li>
       </ol>
     </section>
   </main>
