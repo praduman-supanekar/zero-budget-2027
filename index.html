@@ -543,6 +543,31 @@
     .rules-grid > .rule-item:last-child:nth-child(odd) {
       grid-column: 1 / -1;
     }
+    .author-footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hair);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+      font-size: 14px;
+      color: var(--mute);
+    }
+    .author-footer strong {
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
 
     @media screen and (max-width: 860px) {
       .hero-copy,
@@ -646,7 +671,7 @@
       <div class="hero-copy">
         <h1>7x More Apps, 3% of the Money: What Survives on $0 in 2027</h1>
         <p class="deck">I am 18, doing a mechanical diploma in India, and I don't know how to hand-code from scratch. Before building anything for 2027 on my Android phone with ₹0, I checked the real 2026 numbers across 115,000+ apps and 34.3 billion GitHub commits.</p>
-        <p class="byline-inline">By Praduman Supanekar · Field notes compiled December 25, 2026</p>
+        <p class="byline-inline">By Praduman Supanekar · Dec 25, 2026 · 6 min read · <a href="https://github.com/praduman-supanekar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
       </div>
       <div class="hero-stat">
         <div class="hero-numeral">3%</div>
@@ -827,7 +852,7 @@
         </div>
         <div class="log-item">
           <h3>Zero-dependency local tools actually ship</h3>
-          <p>When I stopped chasing bloated stacks and built a tiny local tool using plain Python standard library and SQLite (with 36 automated tests and zero paid APIs), it actually worked and shipped cleanly. Same with running my personal 24/7 Telegram bot on an Oracle Always Free VM via Termux and hosting static sites on Cloudflare Pages for ₹0. Small, boring architecture beats fancy stacks every time.</p>
+          <p>When I stopped chasing bloated stacks and built a tiny local tool (<a href="https://github.com/praduman-supanekar/CiteVault" target="_blank" rel="noopener noreferrer">CiteVault</a>) using plain Python standard library and SQLite (with 36 automated tests and zero paid APIs), it actually worked and shipped cleanly. Same with running my personal 24/7 Telegram bot on an Oracle Always Free VM via Termux and hosting static sites on Cloudflare Pages for ₹0. Small, boring architecture beats fancy stacks every time.</p>
         </div>
       </div>
     </section>
@@ -1021,6 +1046,14 @@
         <li><a href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener noreferrer">Cloudflare Developer Docs: Workers Platform Limits (December 22, 2026)</a> and <a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener noreferrer">Workers Pricing (December 21, 2026)</a> (Pages unlimited static bandwidth, Workers 100K req/day &amp; 10ms CPU cap, D1 5M reads/day &amp; 100K writes/day, R2 10 GB $0 egress).</li>
       </ol>
     </section>
+    <footer class="author-footer">
+      <div><strong>Praduman Supanekar</strong> · 18yo mechanical diploma student in India building ₹0 tools on Android + Termux.</div>
+      <div class="footer-links">
+        <a href="https://github.com/praduman-supanekar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/praduman-supanekar/CiteVault" target="_blank" rel="noopener noreferrer">CiteVault</a>
+        <a href="https://github.com/praduman-supanekar/zero-budget-2027" target="_blank" rel="noopener noreferrer">Page Source</a>
+      </div>
+    </footer>
   </main>
 </body>
 </html>
